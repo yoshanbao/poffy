@@ -4,6 +4,8 @@ A simple Laravel full-stack weather decision game for students and residents of 
 
 The app uses Laravel 12, PHP, Blade, plain CSS, plain JavaScript and SQLite. It does not need Node.js, npm, an AI API key or a paid weather API key.
 
+[Development progress and prototype screenshots](docs/PROGRESS.md)
+
 ## Run it
 
 Install PHP 8.2 or newer with SQLite support, and Composer. In this folder, run:
