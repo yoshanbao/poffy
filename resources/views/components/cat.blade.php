@@ -18,7 +18,7 @@
         <path fill="#9ecebd" d="M12 33h8l4 4 4-4h8v3h3v7H9v-7h3z"/>
     @else
         @php([$shade, $coat, $cream] = $coats[$kind])
-        <path fill="#101a2b" d="M8 7h10v4h13V7h9v23h-4v9h-3v5H14v-4h-4v-5H6v-5H3V1F9h5z"/>
+        <path fill="#101a2b" d="M8 7h10v4h13V7h9v23h-4v9h-3v5H14v-4h-4v-5H6v-5H3V19h5z"/>
         <path fill="{{ $shade }}" d="M10 9h6v7h17V9h5v19h-4v10h-3v4H16v-4h-4V27h-2z"/>
         <path fill="{{ $coat }}" d="M12 15h23v4h3v9h-5v8H14v-8h-4V19h2zM10 35H6v-5H5v-9h3v8h3z"/>
         <path fill="{{ $cream }}" d="M13 17h20v4h3v6h-6v6H17v-6h-5v-6h1zM17 38h4v4h-4zm9 0h5v4h-5zM5 21h3v5H5z"/>
