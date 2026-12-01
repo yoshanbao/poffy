@@ -6,6 +6,86 @@ The app uses Laravel 12, PHP, Blade, plain CSS, plain JavaScript and SQLite. It 
 
 [Development progress and prototype screenshots](docs/PROGRESS.md)
 
+## Prototype screenshots
+
+Captured from the working prototype using labelled sample weather and a fictional demo player.
+
+### Home
+
+![Poffy desktop home with pixel scenery and the Cagayan town picker](docs/screenshots/prototype/01-home-desktop.png)
+
+<details>
+<summary>Weather, activity planning and decision advice</summary>
+
+### Town weather board
+
+![Tuao weather board and challenge entry using sample readings](docs/screenshots/prototype/02-weather-board.png)
+
+### Choose an activity
+
+![Ten planning activities grouped into daily routines, outside time and around home](docs/screenshots/prototype/03-planning-activities.png)
+
+### Decide what to do
+
+![Laundry plan with weather-based advice and a comparison of two hours](docs/screenshots/prototype/04-decision-advice.png)
+
+### Understand weather terms
+
+![Expanded rain-chance explanation beside the forecast readings](docs/screenshots/prototype/05-weather-term-help.png)
+
+</details>
+
+<details>
+<summary>Gameplay, results, buddies and history</summary>
+
+### Answer a weather question
+
+![Weather scenario with supporting readings and answer choices](docs/screenshots/prototype/06-game-question.png)
+
+### Learn from the answer
+
+![Answer feedback with an explanation and the next trail stop](docs/screenshots/prototype/07-answer-feedback.png)
+
+### Complete a trail
+
+![Completed demo trail with score, buddy reward and weather lessons](docs/screenshots/prototype/08-trail-results.png)
+
+### Collect buddies
+
+![Discovered and undiscovered characters in the buddy collection](docs/screenshots/prototype/09-buddy-collection.png)
+
+### Review previous trails
+
+![Trail history with saved games and filter controls](docs/screenshots/prototype/10-trail-history.png)
+
+</details>
+
+<details>
+<summary>Login and registration</summary>
+
+### Log in
+
+![Poffy login form with account recovery and guest access](docs/screenshots/prototype/11-login.png)
+
+### Create an account
+
+![Poffy registration form with a fictional demo player name](docs/screenshots/prototype/12-registration.png)
+
+</details>
+
+<details>
+<summary>Phone layouts</summary>
+
+### Mobile home
+
+<img src="docs/screenshots/prototype/13-home-mobile.png" alt="Phone home page with the town picker and trail journal" width="390">
+
+### Mobile planner
+
+<img src="docs/screenshots/prototype/14-planner-mobile.png" alt="Phone planner with activity selection, forecast comparisons and decision advice" width="354">
+
+</details>
+
 ## Run it
 
 Install PHP 8.2 or newer with SQLite support, and Composer. In this folder, run:
