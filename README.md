@@ -43,6 +43,8 @@ Open-Meteo's public forecast endpoint requires no API key. Optional service cred
 - A pixel-art valley and tabby welcome players at the town picker. Weather-station panels use short pixel headings and larger reading text. Players can open a scenery preview from the landing page.
 - Pet Poffy on the start screen and switch between clear, rainy and stormy skies.
 - Choose a town in Cagayan and open its weather briefing before starting a challenge. Weather checks do not use quiz attempts. The full flow works without JavaScript. The last selected town and guest name are remembered.
+- Choose from ten activities grouped into daily routines, outside time and around home. Compare two upcoming hours for school, commuting, errands, laundry, outdoor play, exercise, cycling, picnics, gardening or chores. The activity determines which weather clue is highlighted first. The selected activity is remembered. Tap a weather term for a short definition on the board or question clues.
+- Each plan includes a practical action, the forecast reason and any rain, temperature or wind trade-offs. Suggestions prioritise forecast thunderstorms, then rain chances below 50%, then the activity's main clue. The 50% cutoff is a planning preference. If both hours look rainy, flexible outdoor activities get an indoor or covered alternative. Missing readings and tied priorities produce no suggested hour. Sun protection and lightning advice link to WHO and NWS guidance.
 - The home journal shows completed trails, unique buddies, and your best completed solo score. Party scores do not affect the solo best.
 - Follow Poffy across up to five weather-literacy stops as you interpret the forecast. Saved solo answers add trail stamps; consecutive correct answers get encouraging feedback.
 - Sound is optional and starts off. The preference stays in this browser. Questions come into view automatically on short or zoomed screens.
@@ -100,8 +102,8 @@ Current conditions are model estimates, not station observations. Rain probabili
 | Black & White | Common | 30% |
 | Silver Tabby | Uncommon | 15% |
 | Calico | Rare | 4% |
-| Lilac | Very rare | 0.99999985% |
-| Aaron Clerf | Extremely rare | 0.00000015% |
+| Lilac | Very rare | 0.99985% |
+| Aaron Clerf | Extremely rare | 0.00015% |
 
 Aaron Clerf is a human cameo, not a cat. These are game probabilities, not real coat frequencies. The drawing code uses integer weights out of 2,000,000,000 so the smallest probability is retained. No reward is drawn before completion, and reopening a result cannot draw again.
 

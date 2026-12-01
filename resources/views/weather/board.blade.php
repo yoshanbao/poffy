@@ -28,15 +28,18 @@
         </div>
         <p class="station-reading-time">{{ $sample ? 'Classroom example' : 'Model estimate' }} · {{ $stamp }} PHT</p>
     </div>
+    @if(isset($plan))
+        @include('weather.planner')
+    @endif
     <div class="station-day">
         <h3>{{ \Carbon\Carbon::parse($day['date'])->format('M j') }} · Day forecast</h3>
         <dl>
             <div><dt>High</dt><dd>{{ $value($day['temperature_2m_max'], '°C') }}</dd></div>
             <div><dt>Low</dt><dd>{{ $value($day['temperature_2m_min'], '°C') }}</dd></div>
-            <div><dt>Rain + showers</dt><dd>{{ $value($rainTotal, ' mm') }}</dd></div>
+            <div><dt><x-weather-term term="amount" label="Rain + showers" /></dt><dd>{{ $value($rainTotal, ' mm') }}</dd></div>
         </dl>
     </div>
-    @if($firstRain)
+    @if($firstRain && !isset($plan))
         <div class="station-rain-note">
             <h3>Rain on your trip</h3>
             <p><strong>{{ $period($firstRain['time']) }}</strong> has a {{ $firstRain['precipitation_probability'] }}% chance of rain.
@@ -66,14 +69,14 @@
                                 <span><span class="sr-only">Rain chance </span>{{ $value($hour['precipitation_probability'], '%') }}</span>
                             </summary>
                             <dl>
-                                <div><dt>Feels like at {{ $end->format('g A') }}</dt><dd>{{ $value($hour['apparent_temperature'], '°C') }}</dd></div>
+                                <div><dt><x-weather-term :context="$hour['time']" term="feels" :label="'Feels like at '.$end->format('g A')" /></dt><dd>{{ $value($hour['apparent_temperature'], '°C') }}</dd></div>
                                 <div><dt>Wind at {{ $end->format('g A') }}</dt><dd>{{ $value($hour['wind_speed_10m'], ' km/h') }}</dd></div>
                             </dl>
                             <p class="hour-period">During {{ $period($hour['time']) }}</p>
                             <dl>
-                                <div><dt>Precipitation total</dt><dd>{{ $value($hour['precipitation'], ' mm') }}</dd></div>
-                                <div><dt>Strongest gust</dt><dd>{{ $value($hour['wind_gusts_10m'], ' km/h') }}</dd></div>
-                                <div><dt>Average UV</dt><dd>{{ $value($hour['uv_index']) }}</dd></div>
+                                <div><dt><x-weather-term :context="$hour['time']" term="amount" label="Precipitation total" /></dt><dd>{{ $value($hour['precipitation'], ' mm') }}</dd></div>
+                                <div><dt><x-weather-term :context="$hour['time']" term="gust" /></dt><dd>{{ $value($hour['wind_gusts_10m'], ' km/h') }}</dd></div>
+                                <div><dt><x-weather-term :context="$hour['time']" term="uv" /></dt><dd>{{ $value($hour['uv_index']) }}</dd></div>
                             </dl>
                         </details>
                     @endforeach

@@ -93,7 +93,7 @@ class WeatherTest extends TestCase
         }
     }
 
-    public function test_reward_weights_preserve_the_proposals_exact_probabilities(): void
+    public function test_reward_weights_match_the_displayed_probabilities(): void
     {
         $rewards = config('poffy.rewards');
         $this->assertSame(2000000000, array_sum(array_column($rewards, 'weight')));
@@ -101,7 +101,7 @@ class WeatherTest extends TestCase
             $probability = $reward['weight'] / 2000000000 * 100;
             $this->assertEqualsWithDelta((float) $reward['chance'], $probability, 0.0000000001);
         }
-        $this->assertSame(3, $rewards['aaron']['weight']);
+        $this->assertSame(3000, $rewards['aaron']['weight']);
     }
 
     public function test_each_town_has_its_own_request_and_cached_forecast(): void

@@ -11,6 +11,7 @@ if (liveBoard) {
     let scheduled;
     let checking = false;
     let pendingBoard = null;
+    let plannerDirty = false;
     let lastCheck = Date.now();
 
     function updateModeSummary() {
@@ -28,7 +29,7 @@ if (liveBoard) {
     if (invalid && !start.hidden) invalid.focus();
 
     function showPendingBoard(manualRetry = false) {
-        if (pendingBoard === null || (!manualRetry && liveBoard.contains(document.activeElement))) return;
+        if (pendingBoard === null || plannerDirty || (!manualRetry && liveBoard.contains(document.activeElement))) return;
         const open = new Set(Array.from(liveBoard.querySelectorAll('details[open]'), el => el.dataset.forecastDetail));
         liveBoard.innerHTML = pendingBoard;
         liveBoard.querySelectorAll('details').forEach(el => { el.open = open.has(el.dataset.forecastDetail); });
@@ -37,6 +38,23 @@ if (liveBoard) {
         status.textContent = '';
     }
     liveBoard.addEventListener('focusout', () => setTimeout(showPendingBoard, 0));
+    liveBoard.addEventListener('change', (event) => {
+        const planner = event.target.closest('[data-planner-form]');
+        if (!planner) return;
+        plannerDirty = true;
+        liveBoard.querySelector('[data-planner-output]').hidden = true;
+        planner.querySelector('[data-planner-change]').hidden = false;
+        const activity = planner.querySelector('input[name="activity"]:checked');
+        planner.querySelector('[data-activity-label]').textContent = activity.dataset.label;
+        planner.querySelector('[data-activity-focus]').textContent = activity.dataset.focus;
+        planner.querySelector('.activity-selected-icon').replaceChildren(activity.closest('label').querySelector('svg').cloneNode(true));
+    });
+    liveBoard.addEventListener('submit', (event) => {
+        if (!event.target.matches('[data-planner-form]')) return;
+        const button = event.target.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.textContent = 'Comparing the forecast…';
+    });
 
     function updateChallenge(data) {
         const previousState = [resume, limit, wait, start].find(el => !el.hidden);
@@ -97,7 +115,9 @@ if (liveBoard) {
             const changeMessage = updateChallenge(data);
             tag = response.headers.get('ETag');
             pendingBoard = data.board;
-            if (!manualRetry && liveBoard.contains(document.activeElement)) {
+            if (plannerDirty) {
+                status.textContent = 'New readings are ready. Compare your options to use the latest forecast.';
+            } else if (!manualRetry && liveBoard.contains(document.activeElement)) {
                 status.textContent = 'Forecast status changed. This panel will update when you leave it.';
             }
             showPendingBoard(manualRetry);

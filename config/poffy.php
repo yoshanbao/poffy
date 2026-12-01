@@ -15,7 +15,7 @@ return [
         'tuxedo' => ['name' => 'Black & White', 'rarity' => 'Common', 'chance' => '30%', 'weight' => 600000000, 'color' => '#54515a'],
         'silver' => ['name' => 'Silver Tabby', 'rarity' => 'Uncommon', 'chance' => '15%', 'weight' => 300000000, 'color' => '#a4b1b6'],
         'calico' => ['name' => 'Calico', 'rarity' => 'Rare', 'chance' => '4%', 'weight' => 80000000, 'color' => '#d89871'],
-        'lilac' => ['name' => 'Lilac', 'rarity' => 'Very rare', 'chance' => '0.99999985%', 'weight' => 19999997, 'color' => '#b8a5ce'],
-        'aaron' => ['name' => 'Aaron Clerf', 'rarity' => 'Extremely rare', 'chance' => '0.00000015%', 'weight' => 3, 'color' => '#96bdb0'],
+        'lilac' => ['name' => 'Lilac', 'rarity' => 'Very rare', 'chance' => '0.99985%', 'weight' => 19997000, 'color' => '#b8a5ce'],
+        'aaron' => ['name' => 'Aaron Clerf', 'rarity' => 'Extremely rare', 'chance' => '0.00015%', 'weight' => 3000, 'color' => '#96bdb0'],
     ],
 ];

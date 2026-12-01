@@ -28,7 +28,16 @@
         <figcaption>{{ $question['data_label'] }}</figcaption>
         <dl>
             @foreach($question['evidence'] as $label => $value)
-                <div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>
+                @php
+                    $term = match (true) {
+                        str_contains(strtolower($label), 'feels') => 'feels',
+                        str_contains(strtolower($label), 'chance') => 'rain',
+                        str_contains(strtolower($label), 'gust') => 'gust',
+                        str_contains(strtolower($label), 'uv') => 'uv',
+                        default => null,
+                    };
+                @endphp
+                <div><dt>@if($term)<x-weather-term :term="$term" :label="$label" />@else{{ $label }}@endif</dt><dd>{{ $value }}</dd></div>
             @endforeach
         </dl>
     </figure>

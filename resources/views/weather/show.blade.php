@@ -22,7 +22,7 @@
 
     <div class="town-dashboard">
         <div class="town-readings">
-            <div id="live-board" data-tag="{{ $tag }}" data-viewer="{{ $viewer }}" data-refresh="{{ $retryAfter }}" data-url="{{ route('weather.show', ['location' => $location['code']]) }}">
+            <div id="live-board" data-tag="{{ $tag }}" data-viewer="{{ $viewer }}" data-refresh="{{ $retryAfter }}" data-url="{{ route('weather.show', $planQuery) }}">
                 @include('weather.live-board')
             </div>
             <p class="small muted" role="status" aria-atomic="true" id="refresh-status"></p>

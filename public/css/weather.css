@@ -147,3 +147,97 @@
     .station-board .weather-attribution { padding: 8px 14px; }
     .station-challenge-heading { margin-bottom: 10px; }
 }
+
+/* Activity selection stays compact until the player opens it. */
+.weather-planner {
+    --plan-surface: #102438;
+    --plan-border: #5d8597;
+    --plan-accent: #a9e7cd;
+    padding: 22px clamp(15px, 3vw, 28px);
+    border-top: 1px solid var(--trail-border);
+    background: #142b3b;
+}
+.planner-heading { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
+.planner-heading img { image-rendering: pixelated; flex: none; }
+.planner-heading h2 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.55rem); }
+.planner-heading p { margin: 5px 0 0; font-size: .9rem; color: var(--trail-muted); }
+.weather-planner label { display: block; font-weight: 650; margin: 0 0 6px; }
+.weather-planner select { width: 100%; min-height: 48px; font-size: 16px; padding: 10px; }
+.weather-planner form { margin: 0; }
+.pixel-world .activity-picker { border: 1px solid var(--plan-border); background: var(--plan-surface); }
+.pixel-world .activity-picker > summary { list-style: none; display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px; padding: 14px; min-height: 76px; cursor: pointer; }
+.activity-picker > summary::-webkit-details-marker { display: none; }
+.activity-selected-icon { color: var(--plan-accent); background: #214b50; padding: 7px; display: flex; }
+.activity-picker small { display: block; color: var(--trail-muted); font-size: .78rem; font-weight: 400; margin-bottom: 4px; }
+.activity-picker strong { display: block; font-size: 1rem; line-height: 1.4; }
+.activity-change { color: #b8fff0; font-size: .78rem; white-space: nowrap; }
+.activity-picker[open] > summary { border-bottom: 1px solid var(--plan-border); }
+.activity-choices { border: 0; padding: 0 14px 16px; margin: 0; min-width: 0; }
+.activity-group h3 { color: var(--trail-muted); font-size: .8rem; margin: 18px 0 10px; }
+.activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.weather-planner .activity-option { position: relative; display: grid; grid-template-columns: 24px 1fr 16px; grid-template-rows: 24px auto; gap: 9px 4px; align-items: start; border: 1px solid var(--plan-border); background: #152b40; min-height: 88px; padding: 12px; margin: 0; cursor: pointer; font-size: .9rem; line-height: 1.45; }
+.activity-option input { grid-column: 3; grid-row: 1; width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--plan-accent); }
+.activity-option svg { grid-column: 1; grid-row: 1; color: #b9d9e5; }
+.activity-option > span { grid-column: 1 / -1; }
+.activity-option:has(:checked) { border-color: var(--plan-accent); background: #234747; box-shadow: inset 0 0 0 1px var(--plan-accent); }
+.activity-option:has(:checked) svg { color: var(--plan-accent); }
+.activity-option:active { background: #2b5053; }
+.activity-option:has(:focus-visible), .activity-picker > summary:focus-visible { outline: 2px solid var(--trail-gold); outline-offset: 3px; }
+.planner-focus { font-size: .94rem; color: var(--trail-muted); margin: 12px 0 18px; line-height: 1.6; }
+.planner-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.planner-selects > div { min-width: 0; }
+.planner-selects label { font-size: .82rem; }
+.planner-submit { justify-content: space-between; min-height: 50px; }
+.planner-change-note { color: #ffe4ac; font-size: .88rem; margin: 12px 0 0; }
+.planner-decision { margin-top: 22px; padding: 18px; background: #1a3743; border: 1px solid #688f96; border-top: 3px solid var(--plan-accent); }
+.decision-heading { display: flex; align-items: center; gap: 10px; color: var(--plan-accent); }
+.decision-heading svg { flex: none; }
+.decision-heading h3 { margin: 0; font-size: 1.05rem; }
+.planner-decision .decision-action { font-size: 1.08rem; font-weight: 650; line-height: 1.6; margin: 12px 0; color: #effff9; }
+.decision-time { display: grid; gap: 5px; padding: 12px; background: var(--plan-surface); margin: 14px 0; border-left: 3px solid var(--plan-accent); }
+.decision-time span { color: var(--trail-muted); font-size: .8rem; }
+.decision-time strong { color: #d3fff0; font-size: .94rem; line-height: 1.5; }
+.decision-reason, .decision-steps { font-size: .91rem; line-height: 1.65; }
+.decision-steps { margin: 12px 0; padding-left: 20px; color: #dbe9ed; }
+.decision-steps li + li { margin-top: 8px; }
+.pixel-world .decision-method > summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-size: .84rem; }
+.decision-method p { font-size: .85rem; color: var(--trail-muted); line-height: 1.65; }
+.decision-method a { display: block; padding-block: 8px; font-size: .85rem; }
+.planner-suggested { font-size: .8rem; color: var(--plan-accent); font-weight: 650; margin: 0 0 8px; }
+.planner-verdict { margin: 22px 0 8px; padding: 14px 16px; border-left: 3px solid var(--plan-accent); background: #1c3946; line-height: 1.6; }
+.planner-result-label { color: var(--plan-accent); font-size: .8rem; font-weight: 650; }
+.planner-verdict p { margin: 6px 0 0; }
+.planner-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.planner-hour { border: 1px solid var(--plan-border); background: var(--plan-surface); padding: 14px; min-width: 0; }
+.planner-hour-preferred { border-top: 3px solid var(--plan-accent); padding-top: 12px; }
+.planner-hour h3 { font-size: .93rem; margin: 0 0 10px; line-height: 1.5; }
+.planner-advantage { color: var(--plan-accent); margin: 0 0 10px; font-size: .8rem; line-height: 1.5; }
+.planner-hour dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; margin: 0; }
+.planner-hour dl > div { min-width: 0; padding-block: 2px; }
+.planner-hour dt { min-width: 0; font-size: .85rem; }
+.planner-hour dd { margin: 0 0 10px; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.06rem; }
+.planner-hour small { color: var(--trail-muted); }
+.planner-hour .planner-primary-clue { grid-column: 1 / -1; border-bottom: 1px solid var(--plan-border); padding-bottom: 8px; margin-bottom: 6px; }
+.planner-primary-clue dd { font: 700 2rem/1.15 ui-monospace, monospace; letter-spacing: -.05em; color: #d0fff0; }
+.planner-tip { font-size: .9rem; color: #dbe8ed; margin: 14px 0 18px; line-height: 1.6; }
+.weather-planner .planner-footnote { margin: 8px 0 0; font-size: .78rem; line-height: 1.6; color: var(--trail-muted); }
+.planner-hour dl > div:has(.weather-term[open]) { grid-column: 1 / -1; }
+@media (hover: hover) {
+    .activity-option:hover { border-color: #b8fff0; background: #203b4d; }
+}
+@media (max-width: 550px) {
+    .planner-comparison { grid-template-columns: 1fr; }
+    .planner-selects { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 380px) {
+    .pixel-world .activity-picker > summary { gap: 8px; padding: 12px; }
+    .activity-change { font-size: .73rem; }
+}
+.pixel-world details.weather-term { border: 0; padding: 0; margin: 0; background: transparent; }
+.pixel-world details.weather-term > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 0; list-style: none; cursor: pointer; font: inherit; color: inherit; line-height: 1.5; }
+.weather-term summary::-webkit-details-marker { display: none; }
+.weather-term summary > span { display: inline-grid; flex: none; place-items: center; width: 18px; height: 18px; border: 1px solid #8faab9; color: #c3f8ef; font-size: 12px; }
+.pixel-world .weather-term p { margin: 0 0 10px; padding: 10px; border-left: 2px solid #a6e2c4; background: #1d3446; color: #e2edf6; font-size: .88rem; line-height: 1.6; font-weight: 400; }
+.weather-term summary:focus-visible { outline: 2px solid var(--trail-gold); outline-offset: 3px; }
+.question-evidence dl > div:has(.weather-term[open]) { grid-column: 1 / -1; }
+.pixel-world .weather-planner .planner-result > summary { min-height: 44px; padding: 10px 0; cursor: pointer; }

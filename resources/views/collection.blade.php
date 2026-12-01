@@ -24,7 +24,7 @@
         @endforeach
     </div>
     <details class="bonus-buddy"><summary>Bonus guest {{ $counts->get('aaron') ? '· Discovered' : '' }}</summary>
-        <div><x-cat kind="aaron" /><p><strong>{{ $rewards['aaron']['name'] }}</strong><br>An optional human cameo. Chance per draw: {{ $rewards['aaron']['chance'] }}.</p></div>
+        <div><x-cat kind="aaron" /><p><strong>{{ $rewards['aaron']['name'] }}</strong><br>A human cameo with a {{ $rewards['aaron']['chance'] }} chance per draw. This reward is possible. Each draw has the same odds.</p></div>
     </details>
     <p class="collection-note">Each player gets one draw when the trail ends. Party buddies stay in the host’s collection.</p>
     @guest
